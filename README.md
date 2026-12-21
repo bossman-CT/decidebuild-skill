@@ -15,12 +15,13 @@ The DecideBuild MCP server gives your agent these tools:
 | `propose_changes` | Sends finished changes, with a demo link and before and after screenshots, for your review and then for client sign-off. |
 | `get_changes` | Reads the sign-off, or the client's requests for more changes. |
 | `list_rounds` | Lists the open and answered rounds. |
+| `create_image_upload_link` | Makes a link that uploads one screenshot. The link works one time, for 10 minutes. |
+| `get_image` | Opens an image, for example a picture that the client added to an answer. |
 
 ## Set up
 
 1. Sign up at [decidebuild.com](https://decidebuild.com) and confirm your email address.
-2. Open **Settings → API keys** and create a key.
-3. Choose one way to connect: the plugin (A) or a manual setup (B). Do not use both, or you get two `decidebuild` servers.
+2. Choose one way to connect: the plugin (A) or a manual setup (B). Do not use both, or you get two `decidebuild` servers.
 
 ### A. The Claude Code plugin (recommended)
 
@@ -39,18 +40,29 @@ The plugin installs the skill and connects the MCP server in one step.
    /plugin install decidebuild@decidebuild
    ```
 
-2. Paste your API key when Claude Code asks for it. Claude Code keeps it in its credential store, not in a settings file.
-3. Check the install. Run `/mcp` and look for the `decidebuild` server as connected.
-4. Optional, for screenshots: also set the environment variable `DECIDEBUILD_API_KEY` to the same key. See "What it sends".
+2. Run `/mcp`, open the `decidebuild` server and sign in. Your browser opens decidebuild.com.
+3. Check the workspace name on the page, then select **Allow**.
+4. Check the install. Run `/mcp` again and look for the `decidebuild` server as connected.
+
+You need no API key. To stop the access, open **Settings → API keys** on decidebuild.com and remove the app.
 
 ### B. Manual setup
 
-1. On the API keys page, copy the `claude mcp add` command. Your key is already in it. Run it in a terminal.
+1. Run this command in a terminal:
+
+   ```
+   claude mcp add --transport http --scope user decidebuild https://decidebuild.com/mcp
+   ```
+
 2. Copy the `decidebuild` folder from this repository to one of these places:
    - For all your projects: `~/.claude/skills/decidebuild/` (on Windows: `%USERPROFILE%\.claude\skills\decidebuild\`)
    - For one project: `<project>/.claude/skills/decidebuild/`
-3. Check the install. Start Claude Code, run `/mcp` and look for `decidebuild` as connected. Then ask "What skills do you have?". The answer lists `decidebuild`.
-4. For screenshots, also set the environment variable `DECIDEBUILD_API_KEY` to the same key. The agent uploads images outside MCP, because a large image cannot go through the model as text.
+3. Start Claude Code, run `/mcp`, open `decidebuild` and sign in. Select **Allow** on the page that opens.
+4. Check the install. Ask "What skills do you have?". The answer lists `decidebuild`.
+
+### Where a browser sign-in is not possible
+
+On a server or in a CI job, use an API key. Create a key under **Settings → API keys** on decidebuild.com. The page shows a `claude mcp add` command with your key in it. Use that command in step 1 of the manual setup, and do not sign in.
 
 ## Use it
 
@@ -68,8 +80,8 @@ The skill keeps round ids in `.decidebuild/rounds.json` in your project. The fil
 
 ## What it sends
 
-- **To decidebuild.com, through the MCP server:** the questions, changes and demo links that your agent writes, the project name, and your client's name and email address. Claude Code sends your API key with each call.
-- **To decidebuild.com, with `curl`:** the screenshots that your agent attaches to a question or a change. The same way, it downloads the images that your client adds. Only these commands read `DECIDEBUILD_API_KEY`. Without that variable, everything except images works.
+- **To decidebuild.com, through the MCP server:** the questions, changes and demo links that your agent writes, the project name, and your client's name and email address. Claude Code sends the access token from your sign-in with each call.
+- **To decidebuild.com, with `curl`:** the screenshots that your agent attaches to a question or a change. Each upload uses its own link, which works one time. The skill reads no key and no environment variable.
 - **To your client, by email from DecideBuild:** a link to the questions or the changes. Nothing goes to the client before you approve it on decidebuild.com.
 - **On your computer:** `.decidebuild/rounds.json` in your project, with the round ids and the client's email address.
 
@@ -77,9 +89,10 @@ The skill has no hooks and no scripts, and it contacts no other server. The [Pri
 
 ## If something does not work
 
-- **`/mcp` shows `decidebuild` as failed, with 401:** the API key is wrong or revoked. Create a new key under **Settings → API keys**, then run `/plugin`, open `decidebuild` and enter the new key.
+- **`/mcp` shows that `decidebuild` needs authentication:** open the server in `/mcp` and sign in again.
+- **You updated from version 1.1 or older:** sign in one time, as in step 2. The plugin does not use your old API key now. If no other tool uses the key, revoke it under **Settings → API keys**.
 - **You see two `decidebuild` servers:** you used both setups. Run `claude mcp remove decidebuild` to keep the plugin only.
-- **A screenshot upload fails with 401:** set `DECIDEBUILD_API_KEY` and restart Claude Code.
+- **A screenshot upload fails with 404:** the link expired or was used. Ask Claude Code to try again: it gets a new link.
 - **The client got no email:** approve the round on decidebuild.com first, then ask the client to look in the spam folder.
 
 ## Other agents

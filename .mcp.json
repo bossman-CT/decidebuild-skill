@@ -2,10 +2,7 @@
   "mcpServers": {
     "decidebuild": {
       "type": "http",
-      "url": "https://decidebuild.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}"
-      }
+      "url": "https://decidebuild.com/mcp"
     }
   }
 }
