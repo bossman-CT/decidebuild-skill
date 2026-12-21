@@ -45,6 +45,7 @@ Parameters of `ask_client`:
 | `repository` | The repository name, for example the folder or the `origin` repo name. Always send it. |
 | `questions` | Array of `{ text, choices, suggestedChoice, reversible, category, reason }`. Each question can also have `beforeImage`, `afterImage` and `choiceImages` (see "Screenshots"). |
 | `answerWindow` | Optional. How long the client has to answer: `4 hours`, `8 hours`, `1 day`, `2 days`, `3 days` or `1 week`. See "Answer window". |
+| `language` | Optional. The language of the client's pages and emails: `en`, `es`, `pt-BR`, `de` or `fr`. See "Client language". |
 
 ## Answer window
 
@@ -55,6 +56,17 @@ The developer sets the answer window on the review page before the round goes ou
 - The review page preselects your window. The developer can change it before sending.
 - The deadline starts when the developer sends the round. `get_answers` shows the `deadline` after that.
 - Use one of the six values exactly. For another value, the tool returns an error and creates no round. Correct the value and call `ask_client` again.
+
+## Client language
+
+The client pages, the client emails and the client's PDF copy are in English, Spanish, Portuguese (Brazil), German and French. `ask_client` and `propose_changes` have an optional `language`: `en`, `es`, `pt-BR`, `de` or `fr`.
+
+- Send `language` when you know the language of the client, for example from the task or from the client's messages.
+- Leave it out when you do not know. The pages then follow the client's browser, and the emails are in English.
+- `language` changes the texts of DecideBuild only. DecideBuild never translates your text: write the title, the questions, the choices and the changes in the client's language.
+- The language is for the whole request. A later call with `language` changes it. A later call without it keeps it.
+- For another value, the tool returns an error and saves nothing. Correct the value and call the tool again.
+- The tool results, the category names and the status names stay in English.
 
 ## Screenshots
 
@@ -191,6 +203,8 @@ Call `propose_changes` with:
 - `changes`: 1 to 10 items of `{ title, description, demoUrl, beforeImage, afterImage, note, changeId }`. Only `title` is required.
 
 For changes with no question round, there is no `requestId` yet. Leave `requestId` out and send `requestTitle`, `clientName`, `clientEmail` and, if you have it, `repository`. This starts a request with no question round. Save the `requestId` from the response and use it for the next `propose_changes` and for `get_changes`. If `requestCreated` is `false`, the client already had a request with this title, and the changes went into it. Do not send `requestId` together with these fields.
+
+`language` is optional, with and without `requestId`. See "Client language".
 
 Rules:
 
