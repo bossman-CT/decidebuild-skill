@@ -39,8 +39,12 @@ The skill keeps round ids in `.decidebuild/rounds.json` in your project. The fil
 
 ## Other agents
 
-The MCP server works with any agent that connects to a remote MCP server with an `Authorization: Bearer <key>` header. This skill is for Claude Code only.
+The MCP server should work with any agent that connects to a remote MCP server with an `Authorization: Bearer <key>` header. Only Claude Code is tested so far. This skill is for Claude Code only.
 
 ## Feedback
 
 DecideBuild is in a free beta. Open an issue in this repository with a bug, a question or an idea.
+
+## License
+
+The skill in this repository is under the MIT License. See `LICENSE`. The DecideBuild service is not open source.
