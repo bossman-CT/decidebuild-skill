@@ -20,14 +20,37 @@ The DecideBuild MCP server gives your agent these tools:
 ## Set up
 
 1. Sign up at [decidebuild.com](https://decidebuild.com) and confirm your email address.
-2. Open **Settings → API keys** and create a key. The page shows a `claude mcp add` command with your key in it.
-3. Run that command in a terminal. Do not type the key yourself.
-4. Install the skill. Copy the `decidebuild` folder from this repository to one of these places:
+2. Open **Settings → API keys** and create a key.
+3. Choose one way to connect: the plugin (A) or a manual setup (B). Do not use both, or you get two `decidebuild` servers.
+
+### A. The Claude Code plugin (recommended)
+
+The plugin installs the skill and connects the MCP server in one step.
+
+1. Put your key in the environment variable `DECIDEBUILD_API_KEY`, then start a new terminal. On Windows (PowerShell), run `setx DECIDEBUILD_API_KEY "<your key>"`. On macOS or Linux, add `export DECIDEBUILD_API_KEY="<your key>"` to your shell profile.
+2. In Claude Code, run:
+
+   ```
+   /plugin install decidebuild --marketplace bossman-CT/decidebuild-skill
+   ```
+
+   On older Claude Code versions, run these two commands instead:
+
+   ```
+   /plugin marketplace add bossman-CT/decidebuild-skill
+   /plugin install decidebuild@decidebuild
+   ```
+
+3. Check the install. Run `/mcp` and look for the `decidebuild` server as connected. If it does not connect, check that `DECIDEBUILD_API_KEY` is set in the terminal that starts Claude Code.
+
+### B. Manual setup
+
+1. On the API keys page, copy the `claude mcp add` command. Your key is already in it. Run it in a terminal.
+2. Copy the `decidebuild` folder from this repository to one of these places:
    - For all your projects: `~/.claude/skills/decidebuild/` (on Windows: `%USERPROFILE%\.claude\skills\decidebuild\`)
    - For one project: `<project>/.claude/skills/decidebuild/`
-5. Check the install. Start Claude Code, run `/mcp` and look for `decidebuild` as connected. Then ask "What skills do you have?". The answer lists `decidebuild`.
-
-For screenshots, also set the environment variable `DECIDEBUILD_API_KEY` to the same key. The agent uploads images outside MCP, because a large image cannot go through the model as text.
+3. Check the install. Start Claude Code, run `/mcp` and look for `decidebuild` as connected. Then ask "What skills do you have?". The answer lists `decidebuild`.
+4. For screenshots, also set the environment variable `DECIDEBUILD_API_KEY` to the same key. The agent uploads images outside MCP, because a large image cannot go through the model as text.
 
 ## Use it
 

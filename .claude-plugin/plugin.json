@@ -1,0 +1,25 @@
+{
+  "name": "decidebuild",
+  "version": "1.0.0",
+  "description": "Your coding agent asks your client business questions and gets sign-off on changes. The client answers from one phone link. Skill and MCP server for DecideBuild.",
+  "author": {
+    "name": "Cody Thornsberry"
+  },
+  "homepage": "https://decidebuild.com/?ref=claude-plugin",
+  "repository": "https://github.com/bossman-CT/decidebuild-skill",
+  "license": "MIT",
+  "keywords": [
+    "client",
+    "sign-off",
+    "questions",
+    "freelance",
+    "agency",
+    "human-in-the-loop",
+    "mcp"
+  ],
+  "skills": [
+    "./decidebuild"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://decidebuild.com/Privacy"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "decidebuild",
+  "description": "The DecideBuild plugin for Claude Code: your coding agent asks, your client decides.",
+  "owner": {
+    "name": "Cody Thornsberry"
+  },
+  "plugins": [
+    {
+      "name": "decidebuild",
+      "source": "./",
+      "description": "Your coding agent asks your client business questions and gets sign-off on changes, through DecideBuild."
+    }
+  ]
+}

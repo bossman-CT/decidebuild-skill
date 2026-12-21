@@ -82,7 +82,7 @@ Rules:
 
 ### 2. Upload the image
 
-Upload each file to `/api/images` on the DecideBuild server, with the same API key as the MCP server. The server address is the `decidebuild` MCP server URL without `/mcp`: read it from `.mcp.json` or from `claude mcp get decidebuild`. The key is in the `DECIDEBUILD_API_KEY` environment variable.
+Upload each file to `/api/images` on the DecideBuild server, with the same API key as the MCP server. The server address is the `decidebuild` MCP server URL without `/mcp`. For the hosted service it is `https://decidebuild.com`. Otherwise read it from `.mcp.json` or from `claude mcp get decidebuild`. The key is in the `DECIDEBUILD_API_KEY` environment variable.
 
 ```bash
 curl -sS -X POST "https://your-server/api/images" \
