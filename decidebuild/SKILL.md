@@ -179,19 +179,11 @@ For each question with `answeredAfterDeadline: true`:
 4. Tell the developer that the answer came after the deadline, and what you changed or did not change. Use one or two lines.
 5. Record the answer in the file so you do not handle it twice.
 
-## Demos
-
-When the client can see the result (a preview deployment, a staging URL or screenshots), call `post_demo` with:
-
-- `requestId`: from `ask_client`.
-- `url`: an http or https link.
-- `notes`: two or three short lines in plain words on what to look at.
-
-Only post a link the developer gave you or a preview you know is meant for the client. Never post localhost links.
-
 ## Change sign-off
 
 When you finish work that the client must accept, list it as changes. You can also list a planned change, for the client to approve before you build it. The client signs off on each change, or says what they wanted instead.
+
+When the developer says "post the demo", or when the client can see the result (a preview deployment or a staging URL), call `propose_changes` with `demoUrl`.
 
 Call `propose_changes` with:
 
@@ -205,7 +197,7 @@ Rules:
 - One change per thing the client can see and judge: "Booking reminder email", not "Refactor the scheduler".
 - `title` and `description` in plain words for a non-technical person. No code, file names or secrets.
 - Use the right tense. For finished work, say what the client sees now. For a planned change, say what will happen, for example "The homepage will use...".
-- `beforeImage` and `afterImage`: image ids from `/api/images`, as in "Screenshots". Use your own uploads. A client image id is refused. `demoUrl`: only a link the developer gave you.
+- `beforeImage` and `afterImage`: image ids from `/api/images`, as in "Screenshots". Use your own uploads. A client image id is refused. `demoUrl`: only a link the developer gave you. Never send a localhost link.
 - The response has `reviewUrl`, the developer's page for these changes. Give it to the developer.
 - Every item is a draft. The developer checks it, then sends it to the client. If the request has a sent question round, the client sees the changes on the same link as the questions. If not, the client gets a link that shows only the changes.
 - To revise a change, send its `changeId` with the new content. This makes a new version. An approved change also gets a new version, and it needs a new sign-off.
