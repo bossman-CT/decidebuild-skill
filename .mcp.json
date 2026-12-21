@@ -3,7 +3,9 @@
     "decidebuild": {
       "type": "http",
       "url": "https://decidebuild.com/mcp",
-      "headers": { "Authorization": "Bearer ${DECIDEBUILD_API_KEY}" }
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
     }
   }
 }

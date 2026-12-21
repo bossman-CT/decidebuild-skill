@@ -1,6 +1,6 @@
 {
   "name": "decidebuild",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Your coding agent asks your client business questions and gets sign-off on changes. The client answers from one phone link. Skill and MCP server for DecideBuild.",
   "author": {
     "name": "Cody Thornsberry"
@@ -21,5 +21,14 @@
     "./decidebuild"
   ],
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://decidebuild.com/Privacy"
+  "privacyPolicyUrl": "https://decidebuild.com/Privacy",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "DecideBuild API key",
+      "description": "Create a key at decidebuild.com under Settings, API keys, and paste it here.",
+      "required": true,
+      "sensitive": true
+    }
+  }
 }
