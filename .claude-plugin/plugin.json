@@ -1,7 +1,7 @@
 {
   "name": "decidebuild",
   "displayName": "DecideBuild",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Your coding agent asks your client business questions and gets sign-off on changes. The client answers from one phone link. Skill and MCP server for DecideBuild.",
   "author": {
     "name": "Cody Thornsberry"
