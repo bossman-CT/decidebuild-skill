@@ -81,8 +81,9 @@ A picture often answers "what changes?" better than words. Add images when the c
 
 Run the app on your computer and open the page. Use one of these tools:
 
-- Playwright: `npx playwright screenshot --viewport-size=1280,800 http://localhost:5000/page after.png`. Add `--full-page` for the whole page. For a phone view, use `--viewport-size=390,844`.
-- Chrome or Edge without a window: `chrome --headless --screenshot=after.png --window-size=1280,800 http://localhost:5000/page`.
+- Playwright: `npx playwright screenshot --viewport-size=1280,800 http://localhost:5000/page OUTPUT_FILE`. Add `--full-page` for the whole page. For a phone view, use `--viewport-size=390,844`.
+- Chrome or Edge without a window: `chrome --headless --screenshot=OUTPUT_FILE --window-size=1280,800 http://localhost:5000/page`.
+- Replace `OUTPUT_FILE` with a file path that has the PNG extension.
 
 For `beforeImage`, take the screenshot before you change the code. For `afterImage` and `choiceImages`, take it after the change, or show a mockup.
 
@@ -97,7 +98,7 @@ Rules:
 Call `create_image_upload_link` one time for each image. It returns `uploadUrl`, `expiresAt` and `command`. Run the command with the path of your file:
 
 ```bash
-curl -sS -F "file=@after.png" "UPLOAD_URL"
+curl -sS -F "file=@IMAGE_PATH" "UPLOAD_URL"
 ```
 
 The answer is JSON with `imageId`. The server removes all metadata (for example GPS data) and keeps the image private: the client sees it only through their link.
