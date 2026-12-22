@@ -1,6 +1,7 @@
 {
   "name": "decidebuild",
-  "version": "1.2.0",
+  "displayName": "DecideBuild",
+  "version": "1.2.1",
   "description": "Your coding agent asks your client business questions and gets sign-off on changes. The client answers from one phone link. Skill and MCP server for DecideBuild.",
   "author": {
     "name": "Cody Thornsberry"
@@ -21,5 +22,7 @@
     "./decidebuild"
   ],
   "icon": ".claude-plugin/icon.png",
+  "documentationUrl": "https://decidebuild.com/GettingStarted",
+  "supportUrl": "https://github.com/bossman-CT/decidebuild-skill/issues",
   "privacyPolicyUrl": "https://decidebuild.com/Privacy"
 }
