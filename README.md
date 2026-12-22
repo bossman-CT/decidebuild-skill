@@ -21,48 +21,13 @@ The DecideBuild MCP server gives your agent these tools:
 ## Set up
 
 1. Sign up at [decidebuild.com](https://decidebuild.com) and confirm your email address.
-2. Choose one way to connect: the plugin (A) or a manual setup (B). Do not use both, or you get two `decidebuild` servers.
+2. Add the plugin to Claude Code. The [Getting started](https://decidebuild.com/GettingStarted) page shows each step.
+3. Open the list of MCP servers in Claude Code, select `decidebuild` and sign in. Your browser opens decidebuild.com.
+4. Check the workspace name on the page, then select **Allow**.
 
-### A. The Claude Code plugin (recommended)
+To stop the access, sign in to decidebuild.com, find **Connected apps** and remove Claude Code.
 
-The plugin installs the skill and connects the MCP server in one step.
-
-1. In Claude Code, run:
-
-   ```
-   /plugin install decidebuild --marketplace bossman-CT/decidebuild-skill
-   ```
-
-   On older Claude Code versions, run these two commands instead:
-
-   ```
-   /plugin marketplace add bossman-CT/decidebuild-skill
-   /plugin install decidebuild@decidebuild
-   ```
-
-2. Run `/mcp`, open the `decidebuild` server and sign in. Your browser opens decidebuild.com.
-3. Check the workspace name on the page, then select **Allow**.
-4. Check the install. Run `/mcp` again and look for the `decidebuild` server as connected.
-
-You need no API key. To stop the access, open **Settings → API keys** on decidebuild.com and remove the app.
-
-### B. Manual setup
-
-1. Run this command in a terminal:
-
-   ```
-   claude mcp add --transport http --scope user decidebuild https://decidebuild.com/mcp
-   ```
-
-2. Copy the `decidebuild` folder from this repository to one of these places:
-   - For all your projects: `~/.claude/skills/decidebuild/` (on Windows: `%USERPROFILE%\.claude\skills\decidebuild\`)
-   - For one project: `<project>/.claude/skills/decidebuild/`
-3. Start Claude Code, run `/mcp`, open `decidebuild` and sign in. Select **Allow** on the page that opens.
-4. Check the install. Ask "What skills do you have?". The answer lists `decidebuild`.
-
-### Where a browser sign-in is not possible
-
-On a server or in a CI job, use an API key. Create a key under **Settings → API keys** on decidebuild.com. The page shows a `claude mcp add` command with your key in it. Use that command in step 1 of the manual setup, and do not sign in.
+The [Getting started](https://decidebuild.com/GettingStarted) page also has a manual setup, and the steps for other coding agents.
 
 ## Use it
 
@@ -76,28 +41,23 @@ Three requests to try:
 - "Check answers from the client and continue the work."
 - "List the changes you made today and send them to the client for sign-off."
 
-The skill keeps round ids in `.decidebuild/rounds.json` in your project. The file holds the client's email address, so add `.decidebuild/` to your `.gitignore`.
+The skill keeps round ids in `.decidebuild/rounds.json` in your project. The file holds the client's email address, so keep the `.decidebuild` folder out of your commits.
 
 ## What it sends
 
-- **To decidebuild.com, through the MCP server:** the questions, changes and demo links that your agent writes, the project name, and your client's name and email address. Claude Code sends the access token from your sign-in with each call.
-- **To decidebuild.com, with `curl`:** the screenshots that your agent attaches to a question or a change. Each upload uses its own link, which works one time. The skill reads no key and no environment variable.
+- **To decidebuild.com, through the MCP server:** the questions, changes and demo links that your agent writes, the project name, and your client's name and email address. Claude Code identifies you with your sign-in on each call.
+- **To decidebuild.com, as a file upload:** the screenshots that your agent attaches to a question or a change. Each upload uses its own link, which works one time. The skill reads no key or password on your computer.
 - **To your client, by email from DecideBuild:** a link to the questions or the changes. Nothing goes to the client before you approve it on decidebuild.com.
 - **On your computer:** `.decidebuild/rounds.json` in your project, with the round ids and the client's email address.
 
-The skill has no hooks and no scripts, and it contacts no other server. The [Privacy page](https://decidebuild.com/Privacy) says what DecideBuild keeps and how to delete it.
+The skill is text only, and it contacts no other server. The [Privacy page](https://decidebuild.com/Privacy) says what DecideBuild keeps and how to delete it.
 
 ## If something does not work
 
-- **`/mcp` shows that `decidebuild` needs authentication:** open the server in `/mcp` and sign in again.
-- **You updated from version 1.1 or older:** sign in one time, as in step 2. The plugin does not use your old API key now. If no other tool uses the key, revoke it under **Settings → API keys**.
-- **You see two `decidebuild` servers:** you used both setups. Run `claude mcp remove decidebuild` to keep the plugin only.
+- **`decidebuild` needs a sign-in:** open the list of MCP servers in Claude Code, select `decidebuild` and sign in again.
+- **You see two `decidebuild` servers:** you used the plugin and the manual setup. The [Getting started](https://decidebuild.com/GettingStarted) page shows how to remove one.
 - **A screenshot upload fails with 404:** the link expired or was used. Ask Claude Code to try again: it gets a new link.
 - **The client got no email:** approve the round on decidebuild.com first, then ask the client to look in the spam folder.
-
-## Other agents
-
-The MCP server should work with any agent that connects to a remote MCP server with an `Authorization: Bearer <key>` header. Only Claude Code is tested so far. This skill is for Claude Code only.
 
 ## Feedback
 
